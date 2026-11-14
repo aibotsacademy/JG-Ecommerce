@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17131F;--porcelain:#F4F2F6;--pearl:#E8E3EE;--mist:#85808F;--line:rgba(23,19,31,.12);--ok:#2f9e7d;--warn:#c7882a;--bad:#b03a4a;
+  --serif:"Bodoni Moda",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--porcelain);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid #7B5CFF;outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+.btn{height:38px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;background:#fff;height:38px;padding:0 12px}
+textarea{height:auto;padding:10px 12px;min-height:80px;width:100%;resize:vertical}
+#login{min-height:100vh;display:grid;place-items:center}
+#login form{background:#fff;padding:40px;border-radius:24px;border:1px solid var(--line);width:min(380px,92vw);display:grid;gap:14px}
+#login h1{font-size:34px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+header{position:sticky;top:0;z-index:10;background:rgba(244,242,246,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar h1{font-size:24px;margin-right:auto}
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{height:32px;padding:0 14px;border-radius:999px}
+.tabs button.on{background:var(--ink);color:#fff}
+main{max-width:1400px;margin:0 auto;padding:18px 20px 120px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filters input[type=search]{width:260px}
+.stats{margin-left:auto;color:var(--mist)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:500;color:var(--mist);font-size:12px;background:#faf9fb;position:sticky;top:62px}
+tr.dirty td{background:#f6f2ff}
+tr.off td{opacity:.55}
+.thumb{width:44px;height:44px;border-radius:8px;background:var(--pearl);object-fit:contain}
+.name b{display:block;font-weight:500}.name small{color:var(--mist)}
+td input.price{width:110px;text-align:right}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;margin:1px;background:var(--pearl)}
+.st{font-size:12px}.st.low{color:var(--warn)}.st.out{color:var(--bad)}
+.switch{width:38px;height:22px;border-radius:11px;background:#d6d1dc;position:relative;transition:.2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:var(--ok)}.switch.on::after{left:19px}
+.save{position:fixed;left:50%;bottom:20px;transform:translate(-50%,150%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;gap:14px;align-items:center;transition:transform .3s;z-index:20}
+.save.on{transform:translate(-50%,0)}
+.save .btn{background:#fff;color:var(--ink)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:#fff;z-index:30;transform:translateX(102%);transition:transform .35s;display:flex;flex-direction:column;box-shadow:-20px 0 60px -20px rgba(0,0,0,.3)}
+.drawer.on{transform:none}
+.drawer .h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.drawer .h h2{font-size:22px}
+.drawer .b{flex:1;overflow:auto;padding:18px 20px;display:grid;gap:14px;align-content:start}
+.drawer .f{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.fld{display:grid;gap:5px}.fld label{font-size:12px;color:var(--mist)}
+.fld input,.fld select{width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+.checks label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.checks input{display:none}
+.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.imgs .slot{border:1px dashed var(--line);border-radius:12px;padding:8px;display:grid;gap:6px}
+.imgs img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--pearl);border-radius:8px}
+.imgs .ph{width:100%;aspect-ratio:1;border-radius:8px;background:var(--pearl);display:grid;place-items:center;color:var(--mist);font-size:12px}
+.imgs input[type=text]{font-size:11px;height:30px;width:100%}
+.scrim{position:fixed;inset:0;background:rgba(23,19,31,.3);z-index:25;display:none}.scrim.on{display:block}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:40;display:none}
+.order{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:1.2fr 1.5fr 1fr;gap:16px;margin-bottom:10px}
+.order h3{font-size:18px}.order pre{white-space:pre-wrap;font-family:var(--sans);font-size:13px}
+.order .muted{color:var(--mist);font-size:13px}
+@media (max-width:860px){.order{grid-template-columns:1fr}th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<section id="login"><form id="lf"><h1>Admin de la tienda</h1><p style="color:#85808F">Ingresá el token que aparece en el menú JG Tienda › Ver token del panel admin.</p>
+  <input id="tok" type="password" placeholder="Token" autocomplete="current-password" required><div class="err" id="lerr"></div><button class="btn">Entrar</button></form></section>
+
+<div id="appA" hidden>
+  <header><div class="bar"><h1>JG Clinic · Tienda</h1>
+    <div class="tabs"><button class="on" data-tab="prod">Productos</button><button data-tab="ord">Pedidos</button></div>
+    <button class="btn ghost" id="sync">Sincronizar stock</button></div></header>
+  <main>
+    <section id="prod">
+      <div class="filters">
+        <input type="search" id="q" placeholder="Buscar nombre, marca o SKU">
+        <select id="fv"><option value="">Todos</option><option value="on">Publicados</option><option value="off">Ocultos</option><option value="noprice">Sin precio</option><option value="noimg">Sin foto</option><option value="review">Por revisar</option></select>
+        <select id="fc"><option value="">Cualquier necesidad</option></select>
+        <span class="stats" id="stats"></span>
+      </div>
+      <table><thead><tr><th></th><th>Producto</th><th>Necesidades</th><th>Stock</th><th>Precio ₡</th><th>Oferta ₡</th><th>Publicado</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+    </section>
+    <section id="ord" hidden><div id="olist"></div></section>
+  </main>
+</div>
+
+<div class="save" id="saveBar"><span id="saveTxt"></span><button class="btn" id="saveBtn">Guardar cambios</button></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="dr"><div class="h"><h2 id="drT"></h2><button class="btn ghost" id="drX">Cerrar</button></div><div class="b" id="drB"></div>
+  <div class="f"><button class="btn ghost" id="drC">Cancelar</button><button class="btn" id="drS">Guardar producto</button></div></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONCERNS={'anti-aging':'Anti-Aging','oily-skin':'Oily Skin','dry-skin':'Dry Skin','pigmentation':'Pigmentation','sensitive-redness':'Sensitive & Redness'};
+const FAMILIES={sun:'Protección solar',hair:'Cabello',body:'Cuerpo',supplement:'Nutricosmética'};
+let TOKEN=sessionStorage.getItem('jg_tok')||'', P=[], dirty={}, editing=null;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=(fn,...a)=>new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(e))[fn](TOKEN,...a));
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+
+$('#lf').onsubmit=async e=>{e.preventDefault();TOKEN=$('#tok').value.trim();try{await api('adminLogin');sessionStorage.setItem('jg_tok',TOKEN);start()}catch(err){$('#lerr').textContent=err.message}};
+if(TOKEN)api('adminLogin').then(start).catch(()=>sessionStorage.removeItem('jg_tok'));
+
+async function start(){$('#login').hidden=true;$('#appA').hidden=false;
+  $('#fc').innerHTML+=Object.entries(CONCERNS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  await loadP();}
+async function loadP(){P=await api('adminCatalog');draw()}
+
+function val(p,k){return dirty[p.sku]&&k in dirty[p.sku]?dirty[p.sku][k]:undefined}
+function draw(){
+  const q=$('#q').value.toLowerCase(), fv=$('#fv').value, fc=$('#fc').value;
+  const list=P.filter(p=>(!q||(p.nombre+' '+p.marca+' '+p.sku).toLowerCase().includes(q))
+    &&(!fv||(fv==='on'&&p.activo)||(fv==='off'&&!p.activo)||(fv==='noprice'&&!p.precio)||(fv==='noimg'&&!p.imagenes.length)||(fv==='review'&&/revisar/i.test(p.estado)))
+    &&(!fc||p.concerns.includes(fc)));
+  $('#stats').textContent=`${list.length} de ${P.length} · ${P.filter(p=>p.activo).length} publicados · ${P.filter(p=>p.activo&&!p.precio).length} publicados sin precio`;
+  $('#tb').innerHTML=list.map(p=>{
+    const act=val(p,'Activo')??p.activo, pr=val(p,'Precio_CRC')??(p.precio||''), of=val(p,'Precio_Oferta_CRC')??(p.precioOferta||'');
+    return `<tr data-sku="${esc(p.sku)}" class="${dirty[p.sku]?'dirty':''} ${act?'':'off'}">
+    <td>${p.imagenes[0]?`<img class="thumb" src="${esc(p.imagenes[0])}" loading="lazy" onerror="this.style.visibility='hidden'">`:'<div class="thumb"></div>'}</td>
+    <td class="name"><b>${esc(p.nombre)}</b><small>${esc(p.marca)} · ${esc(p.sku)}${p.estado&&p.estado!=='publicado'?' · '+esc(p.estado):''}</small></td>
+    <td>${p.concerns.map(c=>`<span class="pill">${CONCERNS[c]||c}</span>`).join('')}${p.familias.map(c=>`<span class="pill" style="background:#eef">${FAMILIES[c]||c}</span>`).join('')}</td>
+    <td class="st ${p.stock<=0?'out':p.stock<=3?'low':''}">${p.stock}</td>
+    <td><input class="price" inputmode="numeric" data-k="Precio_CRC" value="${esc(pr)}" aria-label="Precio"></td>
+    <td><input class="price" inputmode="numeric" data-k="Precio_Oferta_CRC" value="${esc(of)}" aria-label="Precio oferta"></td>
+    <td><button class="switch ${act?'on':''}" data-k="Activo" aria-label="Publicado" aria-pressed="${act}"></button></td>
+    <td><button class="btn ghost" data-edit>Editar</button></td></tr>`}).join('');
+  saveBar();
+}
+function mark(sku,k,v){(dirty[sku]=dirty[sku]||{})[k]=v;saveBar();const tr=document.querySelector(`tr[data-sku="${CSS.escape(sku)}"]`);tr&&tr.classList.add('dirty')}
+function saveBar(){const n=Object.keys(dirty).length;$('#saveBar').classList.toggle('on',n>0);$('#saveTxt').textContent=`${n} producto(s) con cambios`}
+$('#tb').addEventListener('input',e=>{if(e.target.matches('input.price')){mark(e.target.closest('tr').dataset.sku,e.target.dataset.k,e.target.value.replace(/[^\d]/g,''))}});
+$('#tb').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const p=P.find(x=>x.sku===tr.dataset.sku);
+  if(e.target.matches('.switch')){const on=!e.target.classList.contains('on');e.target.classList.toggle('on',on);tr.classList.toggle('off',!on);mark(p.sku,'Activo',on)}
+  if(e.target.matches('[data-edit]'))openEd(p)});
+['#q','#fv','#fc'].forEach(s=>$(s).addEventListener('input',draw));
+$('#saveBtn').onclick=async()=>{const changes=Object.entries(dirty).map(([sku,fields])=>({sku,fields}));$('#saveBtn').disabled=true;
+  try{const r=await api('adminSave',changes);dirty={};toast(`Guardado: ${r.saved} producto(s). La tienda se actualiza al instante.`);await loadP()}catch(e){toast(e.message)}$('#saveBtn').disabled=false};
+
+/* editor */
+function openEd(p){editing=p;$('#drT').textContent=p.nombre;
+  const chk=(obj,sel,name)=>`<div class="checks">${Object.entries(obj).map(([k,v])=>`<label><input type="checkbox" name="${name}" value="${k}" ${sel.includes(k)?'checked':''}>${v}</label>`).join('')}</div>`;
+  const imgs=[0,1,2].map(i=>p.imagenes[i]||'');
+  $('#drB').innerHTML=`
+  <div class="row2"><div class="fld"><label>Nombre en la tienda</label><input id="e_Nombre_Web" value="${esc(p.nombre)}"></div><div class="fld"><label>Marca</label><input id="e_Marca" value="${esc(p.marca)}"></div></div>
+  <div class="row2"><div class="fld"><label>Precio ₡ (IVA incluido)</label><input id="e_Precio_CRC" inputmode="numeric" value="${p.precio||''}"></div><div class="fld"><label>Precio oferta ₡</label><input id="e_Precio_Oferta_CRC" inputmode="numeric" value="${p.precioOferta||''}"></div></div>
+  <div class="fld"><label>Necesidades</label>${chk(CONCERNS,p.concerns,'c')}</div>
+  <div class="fld"><label>Otras categorías</label>${chk(FAMILIES,p.familias,'f')}</div>
+  <div class="row2"><div class="fld"><label>Paso de rutina</label><select id="e_Paso"><option value="">—</option>${['limpiar','tratar','sellar'].map(s=>`<option ${p.paso===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="fld"><label>Presentación</label><input id="e_Presentacion" value="${esc(p.presentacion)}"></div></div>
+  <div class="fld"><label>Descripción</label><textarea id="e_Descripcion">${esc(p.descripcion)}</textarea></div>
+  <div class="fld"><label>Fotos (la primera es la principal)</label><div class="imgs">${imgs.map((u,i)=>`<div class="slot">${u?`<img src="${esc(u)}" id="im${i}">`:`<div class="ph" id="im${i}">Sin foto</div>`}
+    <input type="text" id="e_Imagen_${i+1}" value="${esc(u)}" placeholder="URL"><label class="btn ghost" style="display:grid;place-items:center;height:30px;font-size:12px">Subir<input type="file" accept="image/*" hidden data-slot="${i}"></label></div>`).join('')}</div></div>
+  <div class="fld"><label>Ingredientes (INCI)</label><textarea id="e_INCI">${esc(p.inci)}</textarea></div>
+  <div class="fld"><label>Advertencias</label><input id="e_Advertencias" value="${esc(p.advertencias)}"></div>
+  <div class="row2"><div class="fld"><label>Etiqueta (ej. Nuevo, Más vendido)</label><input id="e_Badge" value="${esc(p.badge)}"></div><div class="fld"><label>Orden</label><input id="e_Orden" inputmode="numeric" value="${p.orden}"></div></div>
+  <div class="checks"><label><input type="checkbox" id="e_Activo" ${p.activo?'checked':''}>Publicado</label><label><input type="checkbox" id="e_Destacado" ${p.destacado?'checked':''}>Destacado en portada</label><label><input type="checkbox" id="e_Requiere_Consulta" ${p.requiereConsulta?'checked':''}>Sugerir consulta médica</label></div>
+  <p style="color:#85808F;font-size:12px">SKU ${esc(p.sku)} · Stock ${p.stock} (viene de la hoja de inventario)</p>`;
+  $$('#drB input[type=file]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;if(f.size>4e6)return toast('La imagen pesa más de 4 MB');
+    toast('Subiendo foto…');const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});
+    try{const r=await api('adminUploadImage',p.sku,f.name,f.type,b64);const i=inp.dataset.slot;$('#e_Imagen_'+(+i+1)).value=r.url;$('#im'+i).outerHTML=`<img src="${r.url}" id="im${i}">`;toast('Foto subida')}catch(e){toast(e.message)}});
+  $('#dr').classList.add('on');$('#scrim').classList.add('on')}
+function closeEd(){$('#dr').classList.remove('on');$('#scrim').classList.remove('on');editing=null}
+$('#drX').onclick=$('#drC').onclick=$('#scrim').onclick=closeEd;
+$('#drS').onclick=async()=>{const p=editing;const g=id=>$('#e_'+id);
+  const fields={Nombre_Web:g('Nombre_Web').value,Marca:g('Marca').value,Precio_CRC:g('Precio_CRC').value.replace(/[^\d]/g,''),Precio_Oferta_CRC:g('Precio_Oferta_CRC').value.replace(/[^\d]/g,''),
+    Concerns:$$('#drB input[name=c]:checked').map(x=>x.value),Familias:$$('#drB input[name=f]:checked').map(x=>x.value),Paso:g('Paso').value,Presentacion:g('Presentacion').value,
+    Descripcion:g('Descripcion').value,Imagen_1:g('Imagen_1').value,Imagen_2:g('Imagen_2').value,Imagen_3:g('Imagen_3').value,INCI:g('INCI').value,Advertencias:g('Advertencias').value,
+    Badge:g('Badge').value,Orden:g('Orden').value,Activo:g('Activo').checked,Destacado:g('Destacado').checked,Requiere_Consulta:g('Requiere_Consulta').checked};
+  if(fields.Activo&&!fields.Concerns.length&&!fields.Familias.length&&!confirm('Este producto no tiene necesidad ni categoría: sólo aparecerá en "Toda la tienda". ¿Guardar igual?'))return;
+  $('#drS').disabled=true;try{await api('adminSave',[{sku:p.sku,fields}]);delete dirty[p.sku];toast('Producto guardado');closeEd();await loadP()}catch(e){toast(e.message)}$('#drS').disabled=false};
+
+/* pedidos */
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#prod').hidden=b.dataset.tab!=='prod';$('#ord').hidden=b.dataset.tab!=='ord';if(b.dataset.tab==='ord')loadO()});
+async function loadO(){$('#olist').innerHTML='<p style="color:#85808F">Cargando pedidos…</p>';const r=await api('adminOrders');
+  $('#olist').innerHTML=r.orders.length?r.orders.map(o=>`<div class="order" data-id="${esc(o.Pedido_ID)}">
+    <div><h3>${esc(o.Pedido_ID)}</h3><div class="muted">${esc(o.Fecha)}</div><p style="margin-top:8px"><b>${esc(o.Nombre)}</b><br>${esc(o.Email)}<br>${esc(o.Telefono)}</p>
+      <p class="muted" style="margin-top:6px">${esc(o.Envio)} ${esc([o.Provincia,o.Canton,o.Direccion].filter(Boolean).join(', '))}${o.Factura==='Sí'?'<br>Factura: '+esc(o.Cedula)+' '+esc(o.Razon_Social):''}</p></div>
+    <div><pre>${esc(o.Items)}</pre><p style="margin-top:8px">Total <b>₡${Number(o.Total||0).toLocaleString('es-CR')}</b>${o.Productos_Sin_Precio?` · ${o.Productos_Sin_Precio} en consulta`:''} · ${esc(o.Pago)}</p>
+      ${o.Comprobante?`<a href="${esc(o.Comprobante)}" target="_blank" style="text-decoration:underline">Ver comprobante</a>`:''}${o.Notas?`<p class="muted">Nota del cliente: ${esc(o.Notas)}</p>`:''}</div>
+    <div style="display:grid;gap:8px;align-content:start"><select data-st>${r.states.map(s=>`<option ${s===o.Estado?'selected':''}>${s}</option>`).join('')}</select>
+      <textarea data-nt placeholder="Notas internas">${esc(o.Notas_Internas)}</textarea><button class="btn ghost" data-sv>Guardar</button>
+      <a class="btn ghost" style="display:grid;place-items:center" target="_blank" href="https://wa.me/${String(o.Telefono).replace(/\D/g,'').replace(/^(\d{8})$/,'506$1')}">WhatsApp</a></div></div>`).join(''):'<p style="color:#85808F">Todavía no hay pedidos.</p>'}
+$('#olist').addEventListener('click',async e=>{if(!e.target.matches('[data-sv]'))return;const c=e.target.closest('.order');
+  try{await api('adminSetOrder',c.dataset.id,c.querySelector('[data-st]').value,c.querySelector('[data-nt]').value);toast('Pedido actualizado')}catch(err){toast(err.message)}});
+$('#sync').onclick=async()=>{toast('Sincronizando…');try{const r=await api('adminSync');toast(`Stock actualizado · ${r.added} producto(s) nuevo(s)`);loadP()}catch(e){toast(e.message)}};
+</script>
+</body>
+</html>
